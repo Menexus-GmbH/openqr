@@ -4,9 +4,11 @@ OpenQR lets a host show or recognize a public profile QR and separate references
 
 | Consumer | Package | Responsibility |
 |---|---|---|
-| Dart applications including Flutter web | `openqr` | Encode, classify, guard callbacks and verify supplied Nostr events |
-| Flutter hosts | `openqr_flutter` | Re-export the core, render a link and capture input |
-| Node or web ESM consumers | `@menexus-gmbh/openqr` | Parallel TypeScript core with declarations |
+| Dart applications including Flutter web | [`openqr`](../dart/openqr/README.md) | Encode, classify, guard callbacks and verify supplied Nostr events |
+| Flutter hosts | [`openqr_flutter`](../flutter/openqr_flutter/README.md) | Re-export the core, render a link and capture input |
+| Node or web ESM consumers | [`@menexus-gmbh/openqr`](../ts/README.md) | Parallel TypeScript core with declarations |
+
+For pasted text, incoming links or record verification alone, use a pure core. Only the Flutter package supplies a QR image or camera preview.
 
 All three are MIT-licensed `0.1.0-draft` libraries. Link v1, fixture schema 1 and package versions evolve independently. Both Pub manifests disable publishing and npm marks its package private. See [status caveats](progress-tracker.md).
 

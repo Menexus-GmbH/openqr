@@ -8,7 +8,21 @@
 - The shared processing path ignores background, busy and held submissions. It holds capture, serializes camera stop, checks generation and interruption around input reads, then decodes once.
 - Optional onLegacy receives protocol, original raw text and scoped invocation only for a Legacy result. Treat this text as transient and sensitive. Otherwise onDecoded receives the full safe result, including invalid or unsupported cases. Both callbacks return a handling outcome.
 - Backgrounding increments the generation and pauses. Disposal invalidates work and queues camera cleanup. A detector error invalidates even a pending read or callback and holds error until retry. A late result cannot overwrite that state.
-- A cancelled callback can release the hold if the scanner itself was not cancelled. Explicit cancel holds capture. Retry waits for user initiation and is ignored while busy. Surface permissionDenied, unavailable, noCode and error locally without exception details.
+- If even transient capture of key-bearing legacy codes is forbidden, keep that capture in the host adapter. Omitting `onLegacy` alone still lets the scanner read the input.
+
+## Recovery in the builder
+
+Read `scanner.status` and keep controls local. Never include exception text in the UI.
+
+| Event | What the host should expect |
+|---|---|
+| Camera startup fails | Permission denial maps to `permissionDenied`, other startup failures to `unavailable`. Offer settings or paste as appropriate |
+| Image read returns no value | `noCode` holds capture. Call `retry()` before a new submission |
+| Read or callback throws | `UnsupportedError` yields `unavailable`, other exceptions yield `error`. Both hold capture |
+| Callback returns `cancelled` | Capture can resume automatically if the scanner and host scope remain active |
+| Explicit `cancel()`, handled, unsupported or obsolete | Capture stays held. Restore a current host scope where necessary and offer explicit retry |
+
+`retry()` is ignored while busy. It advances the generation and clears the local cancellation and hold flags once idle. A host guard can still block restart.
 
 ## Display
 

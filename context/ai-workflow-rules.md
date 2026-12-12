@@ -2,7 +2,7 @@
 
 ## Before editing
 
-- Confirm the checkout, existing changes and authorized scope. Distinguish a package task from a host integration or product decision. Research, migration examples and hypothetical test policies do not authorize feature activation.
+- Run `git status --short --branch` and review existing edits before working. Confirm the authorized scope. Distinguish a package task from a host integration or product decision. Research, migration examples and hypothetical test policies do not authorize feature activation.
 - Read [the contract](../SPEC.md), the relevant [feature guide](README.md) and the implementation and tests in both languages for shared behavior.
 - Reproduce bugs with synthetic input. Protect raw scans, ticket and pairing URLs, private account details, signing material and callback exceptions from logs, reports, screenshots and fixtures.
 
@@ -21,4 +21,6 @@
 | Flutter only | Widget suite, analysis and formatting |
 | TS packaging only | Clean install, npm test including import and consumer checks, format check |
 
-Report exact checks run, failures, skipped gates and unverified host behavior. Review the file list including newly created files. Keep historical validation separate from current results.
+Run `git diff --check` for tracked edits and `git status --short --untracked-files=all` to catch new files. Inspect new documents separately because a plain diff omits them.
+
+Report exact checks run, failures, skipped gates and unverified host behavior. Keep historical validation separate from current results.

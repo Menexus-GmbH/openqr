@@ -1,17 +1,17 @@
 # OpenQR onboarding
 
-Start here for the package layout at `d76a49a`. Paths in prose are relative to the repository root unless a package directory is specified.
+1. Start with [project scope](project-overview.md) and [working rules](ai-workflow-rules.md). Identify the package and who owns the requested behavior.
+2. Trace one example through [the architecture](architecture-context.md). Use the [source map](folder-structure.md) to open the matching implementation and tests.
+3. Pick a task below. Compare the [wire contract](../SPEC.md) with the [API tables](data-model.md). Record disagreements with a synthetic example before changing expectations.
+4. Follow [the change checklist](code-standards.md) and run the applicable [local checks](setup-and-commands.md). The root fixture check needs only Node.
 
-1. Read [scope and status](project-overview.md) and [agent rules](ai-workflow-rules.md) before editing.
-2. Follow [the data flow](architecture-context.md), locate files in [the tree](folder-structure.md) and check [the public API](data-model.md).
-3. Read the relevant feature guide below alongside [the v1 contract](../SPEC.md) and [fixture conventions](../fixtures/README.md).
-4. Use [the change pattern](code-standards.md) and [setup and checks](setup-and-commands.md). Consult [the dated tracker](progress-tracker.md) for unresolved work.
+| Task | Read next | Check first |
+|---|---|---|
+| Change a path, origin, wallet or adapter | [Link codec](features/links.md) | Both corpus and boundary suites |
+| Verify a signed replacement | [Records](features/records.md) | Verification and selection vectors |
+| Change review, cancellation or account handling | [Host callbacks](features/handling.md) | Both handler suites and pending Flutter reviews |
+| Change capture, retry or display | [Flutter widgets](features/flutter.md) | Widget and detector regressions |
+| Investigate a parity failure | [Fixture conventions](../fixtures/README.md) | Same case ID and policy in both runners |
+| Plan host adoption | [Migration](../MIGRATION.md) and [status](progress-tracker.md) | Native review first, then public web. App paths refer to another checkout |
 
-| Task | Guide |
-|---|---|
-| Add a path, wallet policy or compatibility case | [Link codec](features/links.md) |
-| Review a supplied signed event or replacement | [Records](features/records.md) |
-| Integrate review, cancellation or account changes | [Host callbacks](features/handling.md) |
-| Change capture, retry, QR appearance or accessibility | [Flutter widgets](features/flutter.md) |
-
-For host adoption read [MIGRATION.md](../MIGRATION.md). Its app paths refer to a separate checkout. The specification defines wire behavior. If tests or code disagree, record a minimal synthetic case and flag the discrepancy.
+See the [December review](REVIEW-2026-12-12.md) for documentation changes and unresolved questions. Paths in prose start at the repository root unless a package directory is given.

@@ -17,3 +17,9 @@ The steps are composable. Decoding never launches a lookup. Record verification 
 - Pure package imports require no platform initialization. Keep relay clients, SDK sessions, routing, logging, persistence and signing outside both cores.
 - The host owns durable state. No database, server endpoints, environment configuration service or used-code ledger exists here. Public URL paths identify review targets. Preview, GET and scanning must never consume them.
 - Only Flutter owns camera lifecycle. Permissions UI, image selection, deep-link registration, localized controls and action confirmation belong to the host.
+
+## Trace a payment reference
+
+Find `purpose-payment` in [links.json](../fixtures/links.json). Both runners build the named policy and decode the synthetic URL to a canonical `payment` link with `paymentId` equal to `invoice_01`. They then encode that link, compare the exact URL and decode it again. This is where the fixture stops.
+
+In a host, [review](features/handling.md) would resolve that ID at a trusted service and check the current caller before presenting terms. A profile with pay intent instead identifies a recipient. Treating those cases alike would lose the payment reference.

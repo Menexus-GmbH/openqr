@@ -15,4 +15,8 @@
 3. newestVerifiedRecord skips invalid candidates and returns null if none qualify. compareNostrRecords orders newest first and breaks ties by ascending ID. More than 100 input events including invalid ones fails the whole selection with StateError in Dart or RangeError in TS.
 4. Interpret the winning content only after selection. An empty replacement removes old endpoints. Malformed winning JSON must surface a host error. Falling back to an older usable address can revive a revoked destination.
 
+## Handling selection failures
+
+Treat a batch over `maxRecordCount` as a failed lookup. Truncating it could discard a newer replacement. A single oversized content field instead fails shape validation under `maxRecordContentBytes`, so the selector skips that candidate. A null selection means no supplied candidate verified for this coordinate. It says nothing about other relays.
+
 The host handles relay completeness, timeouts, freshness, ownership and domain validation. Test [record vectors](../../fixtures/records.json) through both corpus suites. Include forged content, wrong coordinates, both tie orders and empty or malformed winners. Boundary tests cover size limits and TS cache isolation.
