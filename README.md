@@ -1,5 +1,7 @@
 # OpenQR
 
+Agents should read [the onboarding guide](context/README.md) before making changes.
+
 OpenQR is a public-link codec and QR capture/rendering boundary for Skyzai and other explicitly configured hosts.
 One personal QR, `https://skyzai.com/<npub>`, identifies a public profile; payment requests, bookings, tickets and pairing remain distinct task references.
 The host decides which review to offer and obtains explicit permission for every action.
